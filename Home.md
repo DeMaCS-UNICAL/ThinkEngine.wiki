@@ -1,4 +1,4 @@
-# ThinkEngine
+# ThinkEngine - Alpha version
 **ThinkEngine** is a [Unity](https://unity.com/) asset that provides an easy integration of an [ASP](https://en.wikipedia.org/wiki/Answer_set_programming) solver in a videogame or other projects developed in Unity. 
 
 ThinkEngine’s goal is to make the integration of a declarative formalism within a videogame transparent from the point of view of a game developer.
