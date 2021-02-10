@@ -10,16 +10,26 @@ The asset is released as a bunch of .dll files collecting a number of C# scripts
 [<img src="https://magentaorg.com/wp-content/uploads/2019/05/cropped-Pink-Square@20x-250x250.png" alt title="Journal Article" width="12" height="12" />](https://dblp.org/rec/journals/tplp/CalimeriIPPZ19) [<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://doi.org/10.1017/S1471068419000292) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://dblp.org/rec/bibtex/journals/tplp
 # Usage
 
-*  Download and extract the file [ThinkEnginePlugin.zip](https://github.com/DeMaCS-UNICAL/ThinkEngine/raw/masterPrefabSupport/ThinkEnginePlugin.zip) in the root folder of your Unity project (the one containing the Assets folder).
-> Note that the EmbASP4Unity.dll will be used by Unity when buiding the game, while the EmbASP4Unity_Editor.dll will be used at design-time.
-* Make sure that dlv2.exe in the "Assets/StreamingAssets/lib" folder has executability access rights.
+## How to add ThinkEngine to an existing project 
 
-From now on you can use _ThinkEngine _for adding AI capabilities to your gameobject.
+*  Download and extract the file [ThinkEnginePlugin.zip](https://github.com/DeMaCS-UNICAL/ThinkEngine/raw/masterPrefabSupport/ThinkEnginePlugin.zip) in the root folder of your Unity project (the one containing the Assets, Library, Packages, etc... folders).
+> Note that the EmbASP4Unity.dll will be used by Unity when building the game, while the EmbASP4Unity_Editor.dll will be used at design-time. The .meta files in the ThinkEngine .zip archive already specify that.
+* Make sure that the dlv2.exe binary in the "Assets/StreamingAssets/lib" folder has executability access rights.
 
-* The Sensor/Actuator configuration can be added as a (script) component to a GameObject (or Prefab) to be configured.
-> Choose a name for the configuration, show the GO properties and select the ones you are interested in. Save the configuration.
-* Add a script component to a GO (or Prefab) choosing as script the "Brain" 
-> Select the configuration that the Brain has to use, click the button in order to generate an ASP template file including the template of the facts that you will receive in input and the one of the actuators that you have to return in output in you ASP encoding. Save one (or more) ASP file (.asp) in the folder indicated in the inspector.
+You can then use _ThinkEngine_ for adding AI capabilities to your game objects. Among the available scripts you will now find
+the _SensorConfiguration_ script, the _ActuatorConfiguration_ script and the _Brain_ script.
+
+## Quick start
+
+* ThinkEngine works by wiring _Brains_ to _Sensors_ and _Actuators_;
+* How to wire Sensors: just add a **Sensor Configuration** script to a GameObject (or a Prefab) of choice, and configure it by selecting which properties of the game object at hand need to be mapped to a sensor; 
+* How to wire Actuators: just add an **Actuator Configuration** script to a GameObject (or a Prefab) of choice, and configure it by selecting which properties of the game object at hand need to be mapped to an actuator; one can also decide when action execution is triggered (see below). 
+* Both Sensor and Actuator configurations currently need to name and save the configuration at hand;
+* How to wire a Brain: select a GameObject or Prefab and add a **Brain** script;
+* You can now select in the Brain properties as many SensorConfiguration(s) and ActuatorConfiguration(s) as you like; 
+* If needed one can generate the template of logical assertions that will represent input sensors, and logical assertions representing actions that a Brain will prescribe to be executed;
+* The brain script will show you a predefined path in which to save one or more .asp files. All the .asp files matching the pattern in the _ASP Files Pattern_ field will be executed together when a reasoning task is triggered;
+* In the _Choose when to run the reasoner_ one can specify when a Brain activates, i.e. when reasoning is triggered (see below on how to program custom triggers). 
 
 _**N.B.**_ Prefabs should be placed in some folder located in "Assets/Resources/Prefabs". 
 If you want to check the run-time generated ASP facts files, check the box "Maintain fact file" in the Brain component and look for the folder "ThinkEngineFacts" in you "Temp" system folder.
