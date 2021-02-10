@@ -34,27 +34,21 @@ the _SensorConfiguration_ script, the _ActuatorConfiguration_ script and the _Br
 _**N.B.**_ Prefabs should be placed in some folder located in "Assets/Resources/Prefabs". 
 If you want to check the run-time generated ASP facts files, check the box "Maintain fact file" in the Brain component and look for the folder "ThinkEngineFacts" in you "Temp" system folder.
 
-For further clarification, send an email to angilica[at]mat.unical.it
+For further clarification, you may send an email to angilica[at]mat.unical.it
 
 # General Architecture
 
 ![ThinkEngine's Architecture](https://github.com/DeMaCS-UNICAL/ThinkEngine/raw/masterPrefabSupport/ThinkEngine_Architecture.JPG)
 
-The main component of the framework is the **Brain**. A brain is associated with a number of **sensors** and **actuators**, has an ASP encoding file and a triggering event for the reasoning task. 
-It starts an auxiliary thread running a **Solver Executor** that, every time that the triggering conditions are met, requests the brain's sensors data and feed in the ASP solver with these and the encoding file. 
-Both sensors and actuators are generated (at run-time) basing on some configurations defined at design-time. 
-**Sensors** read data from the game world (in the [*LateUpdate*](https://docs.unity3d.com/Manual/ExecutionOrder.html) event!) every *X* frames where *X* can possibly change during the game depending on the amount of sensors instantiated and on the frame rate.
-*X* is computed at each frame by the **Sensors Manager**. The manager is also in charge of retrieving the sensors’ ASP mapping and of returning this value to some requesting brain. 
-**Actuators** are provided by the **Actuators Manager** with the decisions coming from the reasoner layer. Every time that a **Solver Executor** notifies the manager that an Answer Set (AS) is available, the following happens:
-* the manager checks if some actuator of the corresponding brain has to be applied (checking the triggering function chosen at design-time);
-* the actuators that can be applied are provided with this AS;
-* each actuator checks if the AS contains some literal corresponding to its properties;
-* if there is some of them, the actual value of the logical assertion is set on the game logic.
+The main component of the framework are the **Brain(s)**. A brain is associated with a number of **sensors** and **actuators**, has one or more ASP encoding files and a triggering event for the reasoning task. 
+Each brain is coupled with an auxiliary thread running a **Solver Executor**. When a trigger condition is met, a Solver Executor, requests the brain's sensors data and feeds them in the ASP solver together with the encoding file(s). 
+Both sensors and actuators are generated (at run-time) based on their configurations defined at design-time. 
+**Sensors** read data from the game world (in the [*LateUpdate*](https://docs.unity3d.com/Manual/ExecutionOrder.html) event!) every *X* frames.  In order to guarantee a constant hardware load, the ThinkEngine can possibly adapt the value of *X* during the game depending on the amount of sensors instantiated and on the frame rate.
+In particular, *X* is computed at each frame by the **Sensors Manager**. The manager is also in charge of retrieving the sensors’ ASP mappings and of returning these values to some requesting brain. 
+**Actuators** are provided by the **Actuators Manager** with the decisions coming from the _reasoner_ layer. At some point a **Solver Executor** notifies the manager that an Answer Set A is available. Roughly speaking, A is the output of a reasoning job, and contains a set of logical assertions which encode actions to be executed. The actions appearing in A which are triggerable, depending on the Actuator configurations are then converted into modifications of property values in the game.
 
-Both sensors and actuators managers run in the main Unity thread. 
-When a Solver Executor (running in an auxiliary thread) needs input facts, it requests these information first to the sensors manager and later to the actuators one. 
-At each request it WAITS on a queue to receive what it needs. The two managers reply to these requests in the *Update* event. 
-Since sensors are updated in the *LateUpdate* event while the Sensors Manager retrieves the sensors’ mapping in the *Update* one, there is an automatic synchronization of the main thread and the auxiliary ones.
+> For ThinkEngine developers: in practice the manager checks which actuator of the corresponding brain can be triggered (this is done by checking the action triggering function chosen at design-time); the actuators that can be applied are provided with this AS; each actuator checks if the AS contains some literal corresponding to its properties; if there is some of them, the actual value of the logical assertion is set on the game logic. Both sensors and actuators managers run in the main Unity thread. 
+When a Solver Executor (running in an auxiliary thread) needs input facts, it requests these information first to the sensors manager and later to the actuators one. At each request the Solver Executor WAITS on a queue to receive what it needs. The two managers (Sensor and Actuator Manager) reply to these requests in the *Update* event.  Since sensors are updated in the *LateUpdate* event, while the Sensors Manager retrieves the sensors’ mapping in the *Update* one, there is an automatic synchronization of the main thread and the auxiliary ones.
 
 ## Reflection Layer
 This layer is in charge of translating back and forth from object data structure to logical assertion. Both Sensors and Actuators need to be configured at desig-time via a configuration component. Once that the configuration has been saved, it can be associated to some **Brain**. A brain is associated with a some sensor and actuator configurations, an ASP encoding file and a triggering condition for the reasoning task (more details will be given in next paragraphs). It is worth noting that sensors, actuators and brains can be configured even on GameObject that will be only instantiated at run-time. This is possibile only for Prefabs listed in the *Resources/Prefabs* folder.
