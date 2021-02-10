@@ -15,7 +15,7 @@ A first demo of a videogame using ThinkEngine can be find here: [Tower Defence](
 ## How to add ThinkEngine to an existing project 
 
 *  Download and extract the file [ThinkEnginePlugin.zip](https://github.com/DeMaCS-UNICAL/ThinkEngine/raw/masterPrefabSupport/ThinkEnginePlugin.zip) in the root folder of your Unity project (the one containing the Assets, Library, Packages, etc... folders).
-> Note that the EmbASP4Unity.dll will be used by Unity when building the game, while the EmbASP4Unity_Editor.dll will be used at design-time. The .meta files in the ThinkEngine .zip archive already specify that.
+> Note that the EmbASP4Unity.dll in the "Assets/Plugins" folder will be used by Unity when building the game, while the one in the "Assets/Plugins/ThinkEngineDLL" folder will be used at design-time. The .meta files in the ThinkEngine .zip archive already specify that.
 * Make sure that the dlv2.exe binary in the "Assets/StreamingAssets/lib" folder has executability access rights.
 
 You can then use _ThinkEngine_ for adding AI capabilities to your game objects. Among the available scripts you will now find
