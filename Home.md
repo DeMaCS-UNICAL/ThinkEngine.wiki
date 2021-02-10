@@ -7,7 +7,8 @@ Indeed, multiple problems arising from the integration have been solved, for exa
 The asset is released as a bunch of .dll files collecting a number of C# scripts. 
 
 # How to cite ThinkEngine
-
+<a name="papers"></a>
+[<img src="https://magentaorg.com/wp-content/uploads/2019/05/cropped-Pink-Square@20x-250x250.png" alt title="Journal Article" width="12" height="12" />](https://dblp.org/rec/journals/tplp/CalimeriIPPZ19) [<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://doi.org/10.1017/S1471068419000292) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://dblp.org/rec/bibtex/journals/tplp
 # Usage
 
 *  Download and extract the file [ThinkEnginePlugin.zip](https://github.com/DeMaCS-UNICAL/ThinkEngine/raw/masterPrefabSupport/ThinkEnginePlugin.zip) in the root folder of your Unity project (the one containing the Assets folder).
