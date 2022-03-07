@@ -14,7 +14,7 @@ A first demo of a videogame using ThinkEngine can be found here: [Tower Defence]
 
 ## How to add ThinkEngine to an existing project 
 
-*  Download and extract the file [ThinkEnginePlugin.zip](https://github.com/DeMaCS-UNICAL/ThinkEngine/raw/masterPrefabSupport/ThinkEnginePlugin.zip) in the root folder of your Unity project (the one containing the Assets, Library, Packages, etc... folders).
+*  Download and extract the file [ThinkEnginePlugin.zip](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/7168fd19fe1530a58caa56f56da03ef251e28690/ThinkEnginePlugin.zip) in the root folder of your Unity project (the one containing the Assets, Library, Packages, etc... folders).
 > Note that the ThinkEngine.dll in the "Assets/Plugins" folder will be used by Unity when building the game, while the one in the "Assets/Plugins/ThinkEngineDLL" folder will be used at design-time. The .meta files in the ThinkEngine .zip archive already specify that.
 * Make sure that the dlv2.exe binary in the "Assets/StreamingAssets/lib" folder has executability access rights.
 
