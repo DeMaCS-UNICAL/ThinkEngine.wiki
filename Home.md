@@ -1,11 +1,13 @@
-# ThinkEngine
-**ThinkEngine** is a [Unity](https://unity.com/) asset that provides an easy integration of an [ASP](https://en.wikipedia.org/wiki/Answer_set_programming) solver in a videogame or whatever other kind of software developed in Unity. 
-
-ThinkEngine’s goal is to make transparent the integration of a declarative formalism within the videogame lifecycle from the point of view of a game developer. ThinkEngine provides smooth ways for easily dealing with data mapping issues, threads synchronization and reasoning event triggering. 
-
-The asset is released as a bunch of .dll files collecting a number of C# scripts. We currently support only Windows videogames.
+# Welcome to ThinkEngine Wiki!
+**ThinkEngine** is a [Unity](https://unity.com/) asset that allows to integrate automated reasoning modules in a videogame or whatever other kind of software developed in Unity. ThinkEngine has been developed having the integration of declarative [ASP](https://en.wikipedia.org/wiki/Answer_set_programming) modules in mind, but other types of automated reasoning can be wired (e.g., PDDL), with an effort which we are constantly working at making as light as possible. 
 
 # How to cite ThinkEngine
+
+Current ThinkEngine:
+Denise Angilica, Giovambattista Ianni, Francesco Pacenza: Declarative AI design in Unity using Answer Set Programming.
+IEEE Conference on Games (CoG). To appear , 2022
+
+Early ThinkEngine (older mapping scheme, no planning, many less features):
 [<img src="https://magentaorg.com/wp-content/uploads/2019/05/cropped-Pink-Square@20x-250x250.png" alt title="Conference and Workshop Papers" width="12" height="12"/>](https://dblp.org/rec/conf/aiia/AngilicaIP19.html)
 [<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://doi.org/10.1007/978-3-030-35166-3_1) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://dblp.org/rec/conf/aiia/AngilicaIP19.html?view=bibtex) [Denise Angilica, Giovambattista Ianni, Francesco Pacenza: Tight Integration of Rule-Based Tools in Game Development. AI*IA 2019: 3-17](https://doi.org/10.1007/978-3-030-35166-3_1)
 # Implemented Games
