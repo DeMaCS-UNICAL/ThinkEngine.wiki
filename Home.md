@@ -4,10 +4,12 @@
 # How to cite ThinkEngine
 
 Current ThinkEngine:
+
 Denise Angilica, Giovambattista Ianni, Francesco Pacenza: Declarative AI design in Unity using Answer Set Programming.
 IEEE Conference on Games (CoG). To appear , 2022
 
 Early ThinkEngine (older mapping scheme, no planning, many less features):
+
 [<img src="https://magentaorg.com/wp-content/uploads/2019/05/cropped-Pink-Square@20x-250x250.png" alt title="Conference and Workshop Papers" width="12" height="12"/>](https://dblp.org/rec/conf/aiia/AngilicaIP19.html)
 [<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://doi.org/10.1007/978-3-030-35166-3_1) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://dblp.org/rec/conf/aiia/AngilicaIP19.html?view=bibtex) [Denise Angilica, Giovambattista Ianni, Francesco Pacenza: Tight Integration of Rule-Based Tools in Game Development. AI*IA 2019: 3-17](https://doi.org/10.1007/978-3-030-35166-3_1)
 # Implemented Games
