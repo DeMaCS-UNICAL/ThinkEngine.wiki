@@ -42,27 +42,29 @@ A first demo of a videogame using ThinkEngine can be found here: [Tower Defence]
 You can then use _ThinkEngine_ for adding AI capabilities to your game objects. Among the available scripts you will now find
 the _SensorConfiguration_ script, the _ActuatorConfiguration_ script and the _Brain_ script.
 
-## Quick start
+# Quick start
 
-* ThinkEngine works by wiring _Brains_ to _Sensors_ and _Actuators_;
-* How to wire Sensors: just add a **Sensor Configuration** script to a GameObject (or a Prefab) of choice, and configure it by selecting which properties of the game object at hand need to be mapped to a sensor; 
-* How to wire Actuators: just add an **Actuator Configuration** script to a GameObject (or a Prefab) of choice, and configure it by selecting which properties of the game object at hand need to be mapped to an actuator; one can also decide when action execution is triggered (see below). 
+* ThinkEngine works by wiring _Brains_ to the game scene. There are two types of brains: Reactive brains and Planning brains; 
+* Reactive brains work by wiring them to _Sensors_ and _Actuators_;
+* How to wire Sensors: just add a **Sensor Configuration** script to a GameObject (or a Prefab) of choice; customize the Sensor Configuration by selecting which properties of the game object at hand need to be mapped to a sensor; 
+* How to wire Actuators: just add an **Actuator Configuration** script to a GameObject (or a Prefab) of choice, and configure it by selecting which properties of the game object at hand need to be mapped to an actuator; one can also enforce a postcondition telling whether the action at hand must be executed (see below). 
 * Both Sensor and Actuator configurations currently need to name and save the configuration at hand;
-* How to wire a Brain: select a GameObject or Prefab and add a **Brain** script;
+* How to wire a Brain: select a GameObject or Prefab and add a **Brain** script written in ASP;
 * You can now select in the Brain properties as many SensorConfiguration(s) and ActuatorConfiguration(s) as you like; 
-* If needed one can generate the template of logical assertions that will represent input sensors, and logical assertions representing actions that a Brain will prescribe to be executed;
+* If needed, one can generate the template of logical assertions that will represent input sensors, and logical assertions representing actions that a Brain will prescribe to be executed;
 * The brain script will show you a predefined path in which to save one or more .asp files. All the .asp files matching the pattern in the _ASP Files Pattern_ field will be executed together when a reasoning task is triggered;
-* In the _Choose when to run the reasoner_ one can specify when a Brain activates, i.e. when reasoning is triggered (see below on how to program custom triggers). 
+* In the _Choose when to run the reasoner_ combo box, one can specify when a Brain activates, i.e. when reasoning is triggered (see below on how to program custom triggers). 
 
-You can give a look to the configuration demo available [here](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/main/TowerDefence_ConfigurationDemo.mp4).
+You can give a look to the configuration demo available [here](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/main/TowerDefence_ConfigurationDemo.mp4). (for Reactive brains only)
+
+A configuration demo for Planner Brains will be added soon.
 
 _**N.B.**_ Prefabs should be placed in some folder located in "Assets/Resources/Prefabs". 
-If you want to check the run-time generated ASP facts files, check the box "Maintain fact file" in the Brain component and look for the folder "ThinkEngineFacts" in you "Temp" system folder.
+If you want to check the run-time generated ASP facts files, check the box "Maintain fact file" in the Brain component and look for the folder "ThinkEngineFacts" in your "Temp" system folder.
 
 For further clarification, you may send an email to angilica[at]mat.unical.it
-## Program custom triggers.
-The ThinkEngine generates a C# script, named "Trigger", in the folder "Assets/Scripts". You can add to this script as many boolean functions (with no parameters) as you want. When configuring Actuators and Brains you will be provided with a drop-down list in which all those functions are listed: you can choose one of these as "reasoning task trigger" (for the brains) and "apply actuator trigger" (for the actuators). Note that there is always a default trigger event: "When sensors are ready" for brains and "Always" for actuators.
-
+## Programming custom triggers.
+The ThinkEngine generates a C# script, named "Trigger", in the folder "Assets/Scripts". You can add to this script as many boolean functions (with no parameters) as you want. When configuring Actuators and Brains you will be provided with a drop-down list in which all those functions are listed: you can choose one of these as "reasoning task trigger" (for triggering brains' reasoning tasks) and "apply actuator trigger" (for triggering the actuators). Note that there is always a default trigger event: "When sensors are ready" for brains and "Always" for actuators.
 # General Architecture
 
 ![ThinkEngine's Architecture](https://github.com/DeMaCS-UNICAL/ThinkEngine/raw/masterPrefabSupport/ThinkEngine_Architecture.JPG)
