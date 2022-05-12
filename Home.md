@@ -34,13 +34,15 @@ A first demo of a videogame using ThinkEngine can be found here: [Tower Defence]
 # Usage
 
 ## How to add ThinkEngine to an existing project 
-
-*  Download and extract the file [ThinkEnginePlugin.zip](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/7168fd19fe1530a58caa56f56da03ef251e28690/ThinkEnginePlugin.zip) in the root folder of your Unity project (the one containing the Assets, Library, Packages, etc... folders).
+* For Windows users:
+    *  Download and extract the file [ThinkEnginePlugin.zip for Windows](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/7168fd19fe1530a58caa56f56da03ef251e28690/ThinkEnginePlugin.zip) in the root folder of your Unity project (the one containing the Assets, Library, Packages, etc... folders).
+* For macOS users:
+    *  Download and extract the file [ThinkEnginePlugin.zip for macOS](https://github.com/FabioBarrese/thinkEngineWiki/blob/main/ThinkEnginePlugin-macOS.zip) in the root folder of your Unity project (the one containing the Assets, Library, Packages, etc... folders).
 > Note that the ThinkEngine.dll in the "Assets/Plugins" folder will be used by Unity when building the game, while the one in the "Assets/Plugins/ThinkEngineDLL" folder will be used at design-time. The .meta files in the ThinkEngine .zip archive already specify that.
-* Make sure that the dlv2.exe binary in the "Assets/StreamingAssets/lib" folder has executability access rights.
+* Make sure that the dlv2 binary in the "Assets/StreamingAssets/lib" folder has executability access rights.
 
 You can then use _ThinkEngine_ for adding AI capabilities to your game objects. Among the available scripts you will now find
-the _SensorConfiguration_ script, the _ActuatorConfiguration_ script and the _Brain_ script.
+the _SensorConfiguration_ script, the _ActuatorConfiguration_ script, the _Actuator Brain_ script (In this wiki Actuator Brain is synonymous of Reactive Brain) and the _Planner Brain_ script.
 
 # Quick start
 
