@@ -59,7 +59,7 @@ You can give a look to the configuration demo available [here](https://github.co
 
 A configuration demo for Planner Brains will be added soon.
 
-_**N.B.**_ Prefabs should be placed in some folder located in "Assets/Resources/Prefabs". 
+_**Note:**_ Prefabs should be placed in some folder located in "Assets/Resources/Prefabs". 
 If you want to check the run-time generated ASP facts files, check the box "Maintain fact file" in the Brain component and look for the folder "ThinkEngineFacts" in your "Temp" system folder.
 
 For further clarification, you may send an email to angilica[at]mat.unical.it
