@@ -42,7 +42,7 @@ Make sure that the dlv2 binary in the "Assets/StreamingAssets/ThinkEngine/lib" f
 
 
 ### For the Unity Asset Store users:
-After the import of the ThinkEngine asset from the store, you need to downloand the "dlv-2.1.1" solver that suits you Operative System at the following [link] (https://dlv.demacs.unical.it/). You need to place the solver in the "Assets/StreamingAssets/ThinkEngine/lib" folder of your Unity project and that the it has executability access rights.
+After the import of the ThinkEngine asset from the store, you need to downloand the "dlv-2.1.1" solver that suits you Operative System at the following [link](https://dlv.demacs.unical.it/). You need to place the solver in the "Assets/StreamingAssets/ThinkEngine/lib" folder of your Unity project and that the it has executability access rights.
 
 You can then use _ThinkEngine_ for adding AI capabilities to your game objects. Among the available scripts you will now find
 the _SensorConfiguration_ script, the _ActuatorConfiguration_ script, the _Reactive Brain_ script and the _Planner Brain_ script.
