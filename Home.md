@@ -53,9 +53,8 @@ the _SensorConfiguration_ script, the _ActuatorConfiguration_ script, the _React
 * Reactive brains work by wiring them to _Sensors_ and _Actuators_;
 * How to wire Sensors: just add a **Sensor Configuration** script to a GameObject (or a Prefab) of choice; customize the Sensor Configuration by selecting which properties of the game object at hand need to be mapped to a sensor; 
 * How to wire Actuators: just add an **Actuator Configuration** script to a GameObject (or a Prefab) of choice, and configure it by selecting which properties of the game object at hand need to be mapped to an actuator; one can also enforce a postcondition telling whether the action at hand must be executed (see below). 
-* Both Sensor and Actuator configurations currently need to name and save the configuration at hand;
-* How to wire a Brain: select a GameObject or Prefab and add a **Brain** script;
-* You can now select in the Brain properties as many SensorConfiguration(s) and ActuatorConfiguration(s) as you like; 
+* How to wire a Brain: select a GameObject or Prefab and add a **Brain** script (either Planner or Reactive);
+* You can now select in the Brain properties as many SensorConfiguration(s) and ActuatorConfiguration(s) (only for Reactive Brains) as you like; 
 * If needed, one can generate the template of logical assertions showing how input sensors values and actions values are represented in a Brain;
 * The brain script will show you a predefined path in which to save one or more .asp files. .asp file declaratively specify the decision making logic of the brain at hand. All the .asp files matching the pattern in the _ASP Files Pattern_ field will be executed together when a reasoning task is triggered;
 * In the _Choose when to run the reasoner_ combo box, one can specify when a Brain activates, i.e. when reasoning is triggered (see below on how to program custom triggers). 
@@ -65,11 +64,12 @@ You can give a look to the configuration demo available [here](https://github.co
 A configuration demo for Planner Brains will be added soon.
 
 _**Note:**_ Prefabs should be placed in some folder located in "Assets/Resources/Prefabs". 
-If you want to check the run-time generated ASP facts files, check the box "Maintain fact file" in the Brain component and look for the folder "ThinkEngineFacts" in your "Temp" system folder.
+If you want to check the run-time generated ASP facts files, check the box _Maintain fact file_ in the Brain component and access the "ThinkEngineFacts" in your "Temp" system folder by clicking the button _Open Input Folder_.
 
-For further clarification, you may send an email to angilica[at]mat.unical.it
+For further clarification, you may send an email to thinkengine[at]unical.it
+
 ## Programming custom triggers.
-The ThinkEngine generates a C# script, named "Trigger", in the folder "Assets/Scripts". You can add to this script as many boolean functions (with no parameters) as you want. When configuring Actuators and Brains you will be provided with a drop-down list in which all those functions are listed: you can choose one of these as "reasoning task trigger" (for triggering brains' reasoning tasks) and "apply actuator trigger" (for triggering the actuators). Note that there is always a default trigger event: "When sensors are ready" for brains and "Always" for actuators.
+The ThinkEngine generates a C# script, named "Trigger", in the folder "Assets/Scripts" (you can then move the script wherever you want). You can add to this script as many boolean functions (with no parameters) as you want. When configuring Actuators and Brains you will be provided with a drop-down list in which all those functions are listed: you can choose one of these as "reasoning task trigger" (for triggering brains' reasoning tasks) and "apply actuator trigger" (for triggering the actuators). Note that there is always a default trigger event: "When sensors are ready" for brains and "Always" for actuators.
 
 # ThinkEngine under the hood, in detail
 
@@ -77,7 +77,7 @@ The ThinkEngine generates a C# script, named "Trigger", in the folder "Assets/Sc
 <!---
 TODO: ricopiare png nel wiki principale
 -->
-(https://github.com/FabioBarrese/thinkEngineWiki/blob/f414ff2b6dd083b6340b84c4162fbc7bbfd4ad41/ThinkEngineArchitecture.png)
+(https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/782d807f3f126dec3845b7c2cbc34a3e0517aa89/ThinkEngine_Architecture.JPG)
 
 The main component of the framework are the **Brain(s)**. 
 
@@ -92,7 +92,7 @@ Information cannot be plural
 #### Example:
 Bob is at home and wants to drink a cup of coffee. There is a bottle of water on the table (let's call it water_1) and another one on the chair (let's call it water_2), the coffee machine is on the sink. The purpose of Bob is to make the coffee, walking as little as possibile.
 
-Bob knows his own position, the position of water_1, the position of water_2 and the position of the coffee machine. the brain of Bob uses this information to find the best solution of the problem. In a Unity videogame, we can see Bob as a game character and the house of Bob as the game world populated by game objects (e.g. water_1, water_2, coffee machine). The positions of the objects are information that sensors give to the Bob's brain as input to think. The output of the thinking can be a Plan, for example: 
+Bob knows his own position, the position of water_1, the position of water_2 and the position of the coffee machine. The brain of Bob uses this information to find the best solution of the problem. In a Unity videogame, we can see Bob as a game character and the house of Bob as the game world populated by game objects (e.g. water_1, water_2, coffee machine). The positions of the objects are information that sensors give to the Bob's brain as input to think. The output of the thinking can be a Plan, for example: 
 
 1. take a step forward.
 2. take a step to the right.
@@ -107,8 +107,8 @@ Reactive brains are associated with a number of **sensors** and **actuators**; p
 Brains have one or more ASP encoding files encoding a reasoning task. A triggering event defining when the task is to be run can be defined.
 Each [Reactive|Planner] brain is coupled with an auxiliary thread running a **Solver Executor**. When a trigger condition is met, a Solver Executor istance requests the brain's sensors data and feeds them in an ASP solver together with the encoding file(s). 
 Both sensors and actuators|plans are generated (at run-time) based on their configurations defined at design-time. 
-**Sensors** read data from the game world (in the [*LateUpdate*](https://docs.unity3d.com/Manual/ExecutionOrder.html) event!) every *X* frames.  In order to guarantee a constant hardware load, the ThinkEngine can possibly adapt the value of *X* during the game depending on the amount of sensors instantiated and on the frame rate.
-In particular, *X* is computed at each frame by the **Sensors Manager**. The manager is also in charge of retrieving the sensors’ ASP mappings and of returning these values to some requesting brain. 
+**Sensors** read data from the game world within a coroutine of the Sensors Manager. The coroutine yields every *X* ms: in order to guarantee a constant hardware load, the ThinkEngine can possibly adapt the value of *X* during the game depending on the game frame rate.
+The manager is also in charge of retrieving the sensors’ ASP mappings and of returning these values to some requesting brain. 
 **Actuators** are acted upon by the **Actuators Manager** while Plans are executed by the **Plans Scheduler** with the decisions coming from the _reasoner_ layer. 
 
 **Reactive Brain features**:
