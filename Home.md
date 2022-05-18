@@ -73,11 +73,7 @@ The ThinkEngine generates a C# script, named "Trigger", in the folder "Assets/Sc
 
 # ThinkEngine under the hood, in detail
 
-![ThinkEngine's Architecture]
-<!---
-TODO: ricopiare png nel wiki principale
--->
-(https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/782d807f3f126dec3845b7c2cbc34a3e0517aa89/ThinkEngine_Architecture.JPG)
+![ThinkEngine's Architecture](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/782d807f3f126dec3845b7c2cbc34a3e0517aa89/ThinkEngine_Architecture.JPG)
 
 The main component of the framework are the **Brain(s)**. 
 
