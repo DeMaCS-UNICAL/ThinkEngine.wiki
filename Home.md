@@ -40,7 +40,7 @@ Download and extract the file [ThinkEnginePlugin.zip](https://github.com/DeMaCS-
 Make sure that the dlv2 binary in the "Assets/StreamingAssets/ThinkEngine/lib" folder has executability access rights.
 
 ### For the Unity Asset Store users:
-After the import of the ThinkEngine asset from the store, you need to downloand the "dlv-2.1.1" solver that suits you Operative System at the following [link](https://dlv.demacs.unical.it/). You need to place the solver in the "Assets/StreamingAssets/ThinkEngine/lib" folder of your Unity project and that the it has executability access rights.
+After the import of the ThinkEngine asset from the store, you need to downloand the "dlv-2.1.1" solver that suits you Operative System  (MacOS or Windows) at the following [link](https://dlv.demacs.unical.it/). You need to place the solver in the "Assets/StreamingAssets/ThinkEngine/lib" folder of your Unity project and that the it has executability access rights.
 
 > Note that the ThinkEngine.dll in the "Assets/Plugins/" folder will be used by Unity when building the game, while the one in the "Assets/Plugins/ThinkEngineDLL" folder will be used at design-time. The .meta files in the ThinkEngine .zip archive already specify that.
 
@@ -132,35 +132,45 @@ This layer buffers data passing between the reasoning layer and the actual game 
 This layer is in charge of translating back and forth from object data structure to logical assertion. Both Sensors and Actuators need to be configured at desig-time via a configuration component. Once that the configuration has been saved, it can be associated to some **Brain**. A Reactive Brain is associated with a some sensor and actuator configurations. A Planner Brain is associated with a some sensor configurations and a Planner Scheduler. A [Reactive|Planner] Brain is associated with an ASP encoding file and a triggering condition for the reasoning task. It is worth noting that sensors, actuators and brains can be configured even on GameObject that will be only instantiated at run-time. This is possibile only for Prefabs listed in the *Resources/Prefabs* folder.
 
 ### Sensors
-Involved classes: SensorConfiguration, MonoBehaviourSensorsManager, MonoBehaviourSensor
+Involved classes: SensorConfiguration, MonoBehaviourSensorsManager, Sensor
 
 #### SensorConfiguration
-When some information of a GameObject are needed as input facts of an ASP program, you need to add, at design-time, a SensorConfiguration component to the GameObject. Once you choose the name of the configuration (that has to be unique in the game), you can graphically explore the properties hierarchy of the GameObject and you can choose the properties you want to feed in input to a brain. For each property, the ThinkEngine stores the last 100 read values. While configuring the sensor, you can choose which aggregation function has to be applied when generating the logical assertion (e.g. min, max, avg, newest value, oldest value). For what it concerns complex data structures, we support at the moment lists and mono and bidimensional arrays.
-dictionaries cannot be read by sensors currently.
+When some information of a GameObject are needed as input facts of an ASP program, you need to add, at design-time, a SensorConfiguration component to the GameObject. Once you choose the name of the configuration (that has to be unique in the game, a default one is suggested), you can graphically explore the properties hierarchy of the GameObject and you can choose the properties you want to feed in input to a brain. For each property, the ThinkEngine stores the last 200 read values. While configuring the sensor, you can choose which aggregation function has to be applied when generating the logical assertion (e.g. min, max, avg, newest value, oldest value). For what it concerns complex data structures, we support at the moment lists and mono and bidimensional arrays.
+Dictionaries cannot be read by sensors currently.
 
 #### MonoBehaviourSensorsManager
 At design-time, when a sensor configuration is saved, a **MonoBehaviourSensorsManager** component is automatically added to the GameObject at hand. 
-At design-time, the manager is in charge of notifing the active brains of all the updates the occurs to the configuration of its owner GameObject.
-At run-time, instead, it is managed the actual instantiation of the sensors. For each configuration, it is instantiated a sensor for each simple property and a sensor for each element of a complex data structure. During the game, if the size of a complex data structure increases, the manager instantiates as many sensors as many new elements are added to the data structure. 
+At run-time it manages the actual instantiation of the sensors. For each configuration, it is instantiated a sensor for each simple property and a sensor for each element of a complex data structure. During the game, if the size of a complex data structure increases, the manager instantiates as many sensors as many new elements are added to the data structure; if it decreases, exceeding sensors are deleted. 
 
-#### MonoBehaviourSensor
-Sensors are implemented as a MonoBehaviour. In the *LateUpdate* event, each sensor checks if it has to read the current value of the property to which it is attached. Sensors attached to elements of complex data structures are created or destroyed automatically when the data structure grows or shrinks.
+#### Sensor
+Sensors are updated in a cascaded way: the sensorsManager notifies the appropriate monobehaviourSensorsManager which in turn notifies the sensors instantiated until that moment. While updating, a sensor that is associated to an element of a complex data structure whose position exceeds the size of the data structure itlsef, is deleted.
 
-### Actuators (for Actuator Brain only)
+### Actuators (for Reactive Brain only)
 Principal involved class: ActuatorConfiguration, MonoBehaviourActuatorsManager, MonoBehaviourActuator
 
 #### ActuatorConfiguration (for Actuator Brain only)
-When you want to change some property of a GameObject according to an answer set of an ASP program, you need to add, at design-time, an ActuatorConfiguration component to the GameObject. Once you choose the name of the configuration (that has to be unique in the game), you can graphically explore the properties hierarchy of the GameObject and you can choose the properties you want to manage whit the reasoner. At the moment, only basic object property are supported.
+When you want to change some property of a GameObject according to an answer set of an ASP program, you need to add, at design-time, an ActuatorConfiguration component to the GameObject. Once you choose the name of the configuration (that has to be unique in the game, a default one is suggested), you can graphically explore the properties hierarchy of the GameObject and you can choose the properties you want to manage whit the reasoner. At the moment, only basic object property are supported.
 
 #### MonoBehaviourActuatorsManager (for Actuator Brain only)
-At design-time, when an actuator configuration is saved, a **MonoBehaviourActuatorsManager** component is automatically added to the GameObject.  At design-time, the manager is in charge of notifing the active brains of all the updates the occurs to the configuration of its owner GameObject.
-At run-time, instead, it is managed the actual instantiation of the actuators. 
+At design-time, when an actuator configuration is saved, a **MonoBehaviourActuatorsManager** component is automatically added to the GameObject.  
+At run-time, it manage the actual instantiation of the actuators. 
 
 #### MonoBehaviourActuator (for Actuator Brain only)
-Actuators are implemented as MonoBehaviour. When an actuator is notified of the existence of an Answer Set coming from the brain to which the actuator is attached, it checks if the Answer Set contains a literal matching its logical assertion mapping. If this is the case, it updates the value of the property to which it is attached.
+Actuators are implemented as MonoBehaviour. When an actuator is notified of the existence of an Answer Set coming from the brain to which the actuator is attached, it checks if the Answer Set contains a literal matching its logical assertion mapping. If this is the case, and the trigger conditin associated with the actuator is satisfied, it updates the value of the property to which it is attached.
 
 ### Plan Schedulers (for Planner Brain only)
-Principal involved class: Scheduler
+Principal involved class: Scheduler, PlannerBrainsCoordinator, Plan, Action
+#### PlannerBrainsCoordinator(for Planner Brain only)
+At design-time, when a Planner Brain is added to the game object G, a **PlannerBrainsCoordinator** component is automatically added to G.
+At run-time, it keeps trace of the last plan generated by each Planner Brain and decides which among all the plans has to be executed.  Higher priority plans (thus higher priority brains) are executed first: if a lower priority plan is executing, it is aborted and the higher one is executed. 
+
 #### Scheduler (for Planner Brain only)
 At design-time, when a Planner Brain is added to the game object G, a **Scheduler** component is automatically added to G.
-At run-time, instead, the Plan Scheduler select and run generated plans (which in turn can act on the game scene)
+At run-time, during the _Update_ step, it is provided with the plan to be executed. At this point, it starts the coroutine that actually execute the Actions contained in the Plan.
+
+#### Plan(for Planner Brain only)
+A *Plan* is generated at run-time when a Planner Brain PB parses an answer set coming from a Planner Executor. The Planner Brains Coordinator associated to the same game object of PB is then notified to replace the last plan associated with PB. Once that a plan is chosen to be executed and the coroutine has been started, while there is at least one Action in the Plan, the following happens:
+1.  the actions associated to the plan are scanned until a precondition of type READY, WAIT or ABORT is met;
+2. if it is reached a WAIT precondition, the coroutine yields until the precondition changes its state; then repeates step 1.;
+3. if it is reached an ABORT precondition, the whole plan is aborted;
+4. if it is reached a READY precondition, the do() method of the corresponding Action is executed; the coroutine yields until the done() function of the corresponding Action returns true;
