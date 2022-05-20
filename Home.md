@@ -59,6 +59,7 @@ the _SensorConfiguration_ script, the _ActuatorConfiguration_ script, the _React
 * The brain script will show you a predefined path in which to save one or more .asp files. .asp file declaratively specify the decision making logic of the brain at hand. All the .asp files matching the pattern in the _ASP Files Pattern_ field will be executed together when a reasoning task is triggered;
 * In the _Choose when to run the reasoner_ combo box, one can specify when a Brain activates, i.e. when reasoning is triggered (see below on how to program custom triggers). 
 
+The only *Scripts* you need to know about are the *ThinkEngineTrigger* and the *Action* scripts. You can read about their usage at [Triggers](https://github.com/DeMaCS-UNICAL/ThinkEngine/wiki#programming-custom-triggers) and [Action](https://github.com/DeMaCS-UNICAL/ThinkEngine/wiki#action-for-planner-brain-only)
 You can give a look to the configuration demo available [here](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/main/TowerDefence_ConfigurationDemo.mp4). (for Reactive brains only)
 
 A configuration demo for Planner Brains will be added soon.
@@ -173,9 +174,14 @@ A *Plan* is generated at run-time when a Planner Brain PB parses an answer set c
 1.  the actions associated to the plan are scanned until a precondition of type READY, WAIT or ABORT is met;
 2. if it is reached a WAIT precondition, the coroutine yields until the precondition changes its state; then repeates step 1.;
 3. if it is reached an ABORT precondition, the whole plan is aborted;
-4. if it is reached a READY precondition, the do() method of the corresponding Action is executed; the coroutine yields until the done() function of the corresponding Action returns true.
+4. if it is reached a READY precondition, the Do() method of the corresponding Action is executed; the coroutine yields until the Done() function of the corresponding Action returns true.
 
 #### Action (for Planner Brain only)
-*Actions* contained in plans are instances of custom classes inheriting from the abstract class *Action*. Other then the functions exposed by the *Action* class, the actual implementation of an action can contain whatever it is needed for the action performance. Properties of the class can have values assigned by the reasoning task: 
+*Actions* contained in plans are instances of custom classes inheriting from the abstract class *Action*. The associated script can be placed in whatever folder of the project since, at run-time, instances of these classes will be create by means of the _ScriptableObject.CreateInstance(actionClass)_ function. Recall that:
+* Prerequisite() function returns a _State_ value that can be one among _State.SKIP, State.WAIT, State.READY, State.ABORT_ each one associated with the behaviour described above;
+* Do() method is the one that actually applies changes to the game word;
+* Done() functions return either _true_ or _false_ depending on the fact that the Do() method as terminated. For instance, the Do() method could have started a coroutine and the developer doesn't want to execute the next action of the plan until the coroutine reach its last step. 
+
+Other then the functions exposed by the *Action* class, the actual implementation of an action can contain whatever it is needed for the action performance. Properties of the class can have values assigned by the reasoning task: 
 * the `applyAction(order,actionName)` assertion states in which position, _order_, of a plan sequence the action named _actionName_ must be executed;
 * the `actionArgument(order,parameterName,parameterValue)` assertion states the following: to the property named _parameterName_ of the action in position _order_ of the plan at hand must be assigned the value _parameterValue_.
