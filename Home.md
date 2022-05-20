@@ -49,6 +49,10 @@ the _SensorConfiguration_ script, the _ActuatorConfiguration_ script, the _React
 
 # Quick start
 
+## Scripts
+The only scripting features you need to know about regard the *ThinkEngineTrigger* and the *Action* scripts. You can read about their usage at [Triggers](https://github.com/DeMaCS-UNICAL/ThinkEngine/wiki#programming-custom-triggers) and [Action](https://github.com/DeMaCS-UNICAL/ThinkEngine/wiki#action-for-planner-brain-only).
+
+## Available scripts for components
 * ThinkEngine works by wiring _Brains_ to the game scene. There are two types of brains: Reactive brains and Planning brains; 
 * Reactive brains work by wiring them to _Sensors_ and _Actuators_;
 * How to wire Sensors: just add a **Sensor Configuration** script to a GameObject (or a Prefab) of choice; customize the Sensor Configuration by selecting which properties of the game object at hand need to be mapped to a sensor; 
@@ -59,9 +63,6 @@ the _SensorConfiguration_ script, the _ActuatorConfiguration_ script, the _React
 * The brain script will show you a predefined path in which to save one or more .asp files. .asp file declaratively specify the decision making logic of the brain at hand. All the .asp files matching the pattern in the _ASP Files Pattern_ field will be executed together when a reasoning task is triggered;
 * In the _Choose when to run the reasoner_ combo box, one can specify when a Brain activates, i.e. when reasoning is triggered (see below on how to program custom triggers). 
 
-## Scripts
-
-The only *Scripts* you need to know about are the *ThinkEngineTrigger* and the *Action* scripts. You can read about their usage at [Triggers](https://github.com/DeMaCS-UNICAL/ThinkEngine/wiki#programming-custom-triggers) and [Action](https://github.com/DeMaCS-UNICAL/ThinkEngine/wiki#action-for-planner-brain-only)
 You can give a look to the configuration demo available [here](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/main/TowerDefence_ConfigurationDemo.mp4). (for Reactive brains only)
 
 A configuration demo for Planner Brains will be added soon.
