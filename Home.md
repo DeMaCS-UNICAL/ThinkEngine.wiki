@@ -47,12 +47,12 @@ After the import of the ThinkEngine asset from the store, you need to downloand 
 You can then use _ThinkEngine_ for adding AI capabilities to your game objects. Among the available scripts you will now find
 the _SensorConfiguration_ script, the _ActuatorConfiguration_ script, the _Reactive Brain_ script and the _Planner Brain_ script.
 
-# Quick start
+## Quick start
 
-## Scripts
+### Scripts
 The only scripting features you need to know about regard the *ThinkEngineTrigger* and the *Action* scripts. You can read about their usage at [Triggers](https://github.com/DeMaCS-UNICAL/ThinkEngine/wiki#programming-custom-triggers) and [Action](https://github.com/DeMaCS-UNICAL/ThinkEngine/wiki#action-for-planner-brain-only).
 
-## Available scripts for components
+### Available scripts for components
 * ThinkEngine works by wiring _Brains_ to the game scene. There are two types of brains: Reactive brains and Planning brains; 
 * Reactive brains work by wiring them to _Sensors_ and _Actuators_;
 * How to wire Sensors: just add a **Sensor Configuration** script to a GameObject (or a Prefab) of choice; customize the Sensor Configuration by selecting which properties of the game object at hand need to be mapped to a sensor; 
@@ -72,7 +72,7 @@ If you want to check the run-time generated ASP facts files, check the box _Main
 
 For further clarification, you may send an email to thinkengine[at]unical.it
 
-## Programming custom triggers.
+### Programming custom triggers.
 The ThinkEngine generates a C# script, named "Trigger", in the folder "Assets/Scripts" (you can then move the script wherever you want). You can add to this script as many boolean functions (with no parameters) as you want. When configuring Actuators and Brains you will be provided with a drop-down list in which all those functions are listed: you can choose one of these as "reasoning task trigger" (for triggering brains' reasoning tasks) and "apply actuator trigger" (for triggering the actuators). Note that there is always a default trigger event: "When sensors are ready" for brains and "Always" for actuators.
 
 # ThinkEngine under the hood, in detail
@@ -81,7 +81,7 @@ The ThinkEngine generates a C# script, named "Trigger", in the folder "Assets/Sc
 
 The main component of the framework are the **Brain(s)**. 
 
-#### There are two kinds of brain:
+**There are two kinds of brain**:
 * Reactive Brains 
 * Planner Brains
 
@@ -89,7 +89,7 @@ Reactive Brains and Planner Brains differ in the way they "think". The reasoning
 <!---
 Information cannot be plural
 -->
-#### Example:
+**Example**:
 Bob is at home and wants to drink a cup of coffee. There is a bottle of water on the table (let's call it water_1) and another one on the chair (let's call it water_2), the coffee machine is on the sink. The purpose of Bob is to make the coffee, walking as little as possibile.
 
 Bob knows his own position, the position of water_1, the position of water_2 and the position of the coffee machine. The brain of Bob uses this information to find the best solution of the problem. In a Unity videogame, we can see Bob as a game character and the house of Bob as the game world populated by game objects (e.g. water_1, water_2, coffee machine). The positions of the objects are information that sensors give to the Bob's brain as input to think. The output of the thinking can be a Plan, for example: 
