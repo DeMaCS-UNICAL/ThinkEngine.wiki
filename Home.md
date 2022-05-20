@@ -31,6 +31,7 @@ Past and present student collaborators:
 
 # Implemented Games
 A first demo of a videogame using ThinkEngine can be found here: [Tower Defence](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/main/TowerDefenceBuild.zip).
+
 # Usage
 
 ## How to add ThinkEngine to an existing project 
@@ -53,6 +54,7 @@ the _SensorConfiguration_ script, the _ActuatorConfiguration_ script, the _React
 The only scripting features you need to know about regard the *ThinkEngineTrigger* and the *Action* scripts. You can read about their usage at [Triggers](#programming-custom-triggers) and [Action](#action-for-planner-brain-only).
 
 ### Available scripts for components
+
 * ThinkEngine works by wiring _Brains_ to the game scene. There are two types of brains: Reactive brains and Planning brains; 
 * Reactive brains work by wiring them to _Sensors_ and _Actuators_;
 * How to wire Sensors: just add a **Sensor Configuration** script to a GameObject (or a Prefab) of choice; customize the Sensor Configuration by selecting which properties of the game object at hand need to be mapped to a sensor; 
@@ -113,10 +115,12 @@ The manager is also in charge of retrieving the sensors’ ASP mappings and of r
 **Actuators** are acted upon by the **Actuators Manager** while Plans are executed by the **Plans Scheduler** with the decisions coming from the _reasoner_ layer. 
 
 **Reactive Brain features**:
+
 * A Reactive Brain receives input sensors values (e.g. position of game objects, general game state, etc.) .
 * After its reasoning task is ended, a reactive Brain returns as output actuators values which will change the game objects properties at runtime (e.g. the position of game objects).
 
 **Planner Brain features**:
+
 * A Planner Brain receives input sensors values.
 * the outcome of the reasoning activity of the Planner Brain is a _Plan_ .
 * a plan P is a list of actions [a<sub>1</sub>, . . . , a<sub>n</sub> ] which are supposed to be executed in the given sequence.
@@ -175,6 +179,7 @@ At run-time, during the _Update_ step, it is provided with the plan to be execut
 
 #### Plan(for Planner Brain only)
 A *Plan* is generated at run-time when a Planner Brain PB parses an answer set coming from a Planner Executor. The Planner Brains Coordinator associated to the same game object of PB is then notified to replace the last plan associated with PB. Once that a plan is chosen to be executed and the coroutine has been started, while there is at least one Action in the Plan, the following happens:
+
 1.  the actions associated to the plan are scanned until a precondition of type READY, WAIT or ABORT is met;
 2. if it is reached a WAIT precondition, the coroutine yields until the precondition changes its state; then repeates step 1.;
 3. if it is reached an ABORT precondition, the whole plan is aborted;
@@ -182,10 +187,12 @@ A *Plan* is generated at run-time when a Planner Brain PB parses an answer set c
 
 #### Action (for Planner Brain only)
 *Actions* contained in plans are instances of custom classes inheriting from the abstract class *Action*. The associated script can be placed in whatever folder of the project since, at run-time, instances of these classes will be create by means of the _ScriptableObject.CreateInstance(actionClass)_ function. Recall that:
+
 * Prerequisite() function returns a _State_ value that can be one among _State.SKIP, State.WAIT, State.READY, State.ABORT_ each one associated with the behaviour described above;
 * Do() method is the one that actually applies changes to the game word;
 * Done() functions return either _true_ or _false_ depending on the fact that the Do() method as terminated. For instance, the Do() method could have started a coroutine and the developer doesn't want to execute the next action of the plan until the coroutine reach its last step. 
 
 Other then the functions exposed by the *Action* class, the actual implementation of an action can contain whatever it is needed for the action performance. Properties of the class can have values assigned by the reasoning task: 
+
 * the `applyAction(order,actionName)` assertion states in which position, _order_, of a plan sequence the action named _actionName_ must be executed;
 * the `actionArgument(order,parameterName,parameterValue)` assertion states the following: to the property named _parameterName_ of the action in position _order_ of the plan at hand must be assigned the value _parameterValue_.
