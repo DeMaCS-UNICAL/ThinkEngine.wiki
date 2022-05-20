@@ -50,7 +50,7 @@ the _SensorConfiguration_ script, the _ActuatorConfiguration_ script, the _React
 ## Quick start
 
 ### Scripts
-The only scripting features you need to know about regard the *ThinkEngineTrigger* and the *Action* scripts. You can read about their usage at [Triggers](https://github.com/DeMaCS-UNICAL/ThinkEngine/wiki#programming-custom-triggers) and [Action](https://github.com/DeMaCS-UNICAL/ThinkEngine/wiki#action-for-planner-brain-only).
+The only scripting features you need to know about regard the *ThinkEngineTrigger* and the *Action* scripts. You can read about their usage at [Triggers](#programming-custom-triggers) and [Action](#action-for-planner-brain-only).
 
 ### Available scripts for components
 * ThinkEngine works by wiring _Brains_ to the game scene. There are two types of brains: Reactive brains and Planning brains; 
