@@ -177,5 +177,5 @@ A *Plan* is generated at run-time when a Planner Brain PB parses an answer set c
 
 #### Action (for Planner Brain only)
 *Actions* contained in plans are instances of custom classes inheriting from the interface *Action*. Other then the functions exposed by the interface, the actual implementation of an action can contain whatever it is needed for the action performance. Properties of the class can have values assigned by the reasoning task: 
-     * the `applyAction(order,actionName)` assertion states in which position of a plan sequence the action named _actionName_ must be executed;
-     * the `actionArgument(order,parameterName,parameterValue)` assertion states that to the _parameterName_ property of the action in position _order_ must be assigned the value _parameterValue_.
+* the `applyAction(order,actionName)` assertion states in which position of a plan sequence the action named _actionName_ must be executed;
+* the `actionArgument(order,parameterName,parameterValue)` assertion states that to the _parameterName_ property of the action in position _order_ must be assigned the value _parameterValue_.
