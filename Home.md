@@ -82,6 +82,7 @@ The ThinkEngine generates a C# script, named "Trigger", in the folder "Assets/Sc
 The main component of the framework are the **Brain(s)**. 
 
 **There are two kinds of brain**:
+
 * Reactive Brains 
 * Planner Brains
 
@@ -180,7 +181,7 @@ A *Plan* is generated at run-time when a Planner Brain PB parses an answer set c
 4. if it is reached a READY precondition, the Do() method of the corresponding Action is executed; the coroutine yields until the Done() function of the corresponding Action returns true.
 
 #### Action (for Planner Brain only)
-* Actions* contained in plans are instances of custom classes inheriting from the abstract class *Action*. The associated script can be placed in whatever folder of the project since, at run-time, instances of these classes will be create by means of the _ScriptableObject.CreateInstance(actionClass)_ function. Recall that:
+*Actions* contained in plans are instances of custom classes inheriting from the abstract class *Action*. The associated script can be placed in whatever folder of the project since, at run-time, instances of these classes will be create by means of the _ScriptableObject.CreateInstance(actionClass)_ function. Recall that:
 * Prerequisite() function returns a _State_ value that can be one among _State.SKIP, State.WAIT, State.READY, State.ABORT_ each one associated with the behaviour described above;
 * Do() method is the one that actually applies changes to the game word;
 * Done() functions return either _true_ or _false_ depending on the fact that the Do() method as terminated. For instance, the Do() method could have started a coroutine and the developer doesn't want to execute the next action of the plan until the coroutine reach its last step. 
