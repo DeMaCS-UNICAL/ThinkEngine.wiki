@@ -173,4 +173,9 @@ A *Plan* is generated at run-time when a Planner Brain PB parses an answer set c
 1.  the actions associated to the plan are scanned until a precondition of type READY, WAIT or ABORT is met;
 2. if it is reached a WAIT precondition, the coroutine yields until the precondition changes its state; then repeates step 1.;
 3. if it is reached an ABORT precondition, the whole plan is aborted;
-4. if it is reached a READY precondition, the do() method of the corresponding Action is executed; the coroutine yields until the done() function of the corresponding Action returns true;
+4. if it is reached a READY precondition, the do() method of the corresponding Action is executed; the coroutine yields until the done() function of the corresponding Action returns true.
+
+#### Action (for Planner Brain only)
+*Actions* contained in plans are instances of custom classes inheriting from the interface *Action*. Other then the functions exposed by the interface, the actual implementation of an action can contain whatever it is needed for the action performance. Properties of the class can have values assigned by the reasoning task: 
+     * the `applyAction(order,actionName)` assertion states in which position of a plan sequence the action named _actionName_ must be executed;
+     * the `actionArgument(order,parameterName,parameterValue)` assertion states that to the _parameterName_ property of the action in position _order_ must be assigned the value _parameterValue_.
