@@ -10,7 +10,7 @@ IEEE Conference on Games (CoG). To appear , 2022.
 
 Early ThinkEngine (older mapping scheme, no planning, many less features):
 
-[<img src="https://magentaorg.com/wp-content/uploads/2019/05/cropped-Pink-Square@20x-250x250.png" alt title="Conference and Workshop Papers" width="12" height="12"/>](https://dblp.org/rec/conf/aiia/AngilicaIP19.html)
+[<img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Bluesquare.png" alt title="Conference and Workshop Papers" width="12" height="12"/>](https://dblp.org/rec/conf/aiia/AngilicaIP19.html)
 [<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://doi.org/10.1007/978-3-030-35166-3_1) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://dblp.org/rec/conf/aiia/AngilicaIP19.html?view=bibtex) [Denise Angilica, Giovambattista Ianni, Francesco Pacenza: Tight Integration of Rule-Based Tools in Game Development. AI*IA 2019: 3-17](https://doi.org/10.1007/978-3-030-35166-3_1)
 
 # The Team
@@ -77,7 +77,7 @@ The ThinkEngine generates a C# script, named "Trigger", in the folder "Assets/Sc
 
 # ThinkEngine under the hood, in detail
 
-![ThinkEngine's Architecture](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/782d807f3f126dec3845b7c2cbc34a3e0517aa89/ThinkEngine_Architecture.JPG)
+![ThinkEngine's Architecture](https://raw.githubusercontent.com/DeMaCS-UNICAL/ThinkEngine/782d807f3f126dec3845b7c2cbc34a3e0517aa89/ThinkEngine_Architecture.JPG)
 
 The main component of the framework are the **Brain(s)**. 
 
@@ -180,7 +180,7 @@ A *Plan* is generated at run-time when a Planner Brain PB parses an answer set c
 4. if it is reached a READY precondition, the Do() method of the corresponding Action is executed; the coroutine yields until the Done() function of the corresponding Action returns true.
 
 #### Action (for Planner Brain only)
-*Actions* contained in plans are instances of custom classes inheriting from the abstract class *Action*. The associated script can be placed in whatever folder of the project since, at run-time, instances of these classes will be create by means of the _ScriptableObject.CreateInstance(actionClass)_ function. Recall that:
+* Actions* contained in plans are instances of custom classes inheriting from the abstract class *Action*. The associated script can be placed in whatever folder of the project since, at run-time, instances of these classes will be create by means of the _ScriptableObject.CreateInstance(actionClass)_ function. Recall that:
 * Prerequisite() function returns a _State_ value that can be one among _State.SKIP, State.WAIT, State.READY, State.ABORT_ each one associated with the behaviour described above;
 * Do() method is the one that actually applies changes to the game word;
 * Done() functions return either _true_ or _false_ depending on the fact that the Do() method as terminated. For instance, the Do() method could have started a coroutine and the developer doesn't want to execute the next action of the plan until the coroutine reach its last step. 
