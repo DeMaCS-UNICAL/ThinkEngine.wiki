@@ -51,7 +51,7 @@ the _SensorConfiguration_ script, the _ActuatorConfiguration_ script, the _React
 ## Quick start
 
 ### Scripts
-The only scripting features you need to know about regard the *ThinkEngineTrigger* and the *Action* scripts. You can read about their usage at the relative sections: *Programming custom triggers* and *Action*.
+The only scripting features you need to know about regard the **ThinkEngineTrigger** and the **Action** scripts. You can read about their usage at the relative sections: **Programming custom triggers** and **Action**.
 
 ### Available scripts for components
 
@@ -110,7 +110,7 @@ Reactive brains are associated with a number of **sensors** and **actuators**; p
 Brains have one or more ASP encoding files encoding a reasoning task. A triggering event defining when the task is to be run can be defined.
 Each [Reactive|Planner] brain is coupled with an auxiliary thread running a **Solver Executor**. When a trigger condition is met, a Solver Executor istance requests the brain's sensors data and feeds them in an ASP solver together with the encoding file(s). 
 Both sensors and actuators|plans are generated (at run-time) based on their configurations defined at design-time. 
-**Sensors** read data from the game world within a coroutine of the Sensors Manager. The coroutine yields every *X* ms: in order to guarantee a constant hardware load, the ThinkEngine can possibly adapt the value of *X* during the game depending on the game frame rate.
+**Sensors** read data from the game world within a coroutine of the Sensors Manager. The coroutine yields every **X** ms: in order to guarantee a constant hardware load, the ThinkEngine can possibly adapt the value of **X** during the game depending on the game frame rate.
 The manager is also in charge of retrieving the sensors’ ASP mappings and of returning these values to some requesting brain. 
 **Actuators** are acted upon by the **Actuators Manager** while Plans are executed by the **Plans Scheduler** with the decisions coming from the _reasoner_ layer. 
 
@@ -192,7 +192,7 @@ A *Plan* is generated at run-time when a Planner Brain PB parses an answer set c
 * Do() method is the one that actually applies changes to the game word;
 * Done() functions return either _true_ or _false_ depending on the fact that the Do() method as terminated. For instance, the Do() method could have started a coroutine and the developer doesn't want to execute the next action of the plan until the coroutine reach its last step. 
 
-Other then the functions exposed by the *Action* class, the actual implementation of an action can contain whatever it is needed for the action performance. Properties of the class can have values assigned by the reasoning task: 
+Other then the functions exposed by the **Action** class, the actual implementation of an action can contain whatever it is needed for the action performance. Properties of the class can have values assigned by the reasoning task: 
 
 * the `applyAction(order,actionName)` assertion states in which position, _order_, of a plan sequence the action named _actionName_ must be executed;
 * the `actionArgument(order,parameterName,parameterValue)` assertion states the following: to the property named _parameterName_ of the action in position _order_ of the plan at hand must be assigned the value _parameterValue_.
