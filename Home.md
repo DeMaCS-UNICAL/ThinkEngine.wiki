@@ -51,7 +51,7 @@ the _SensorConfiguration_ script, the _ActuatorConfiguration_ script, the _React
 ## Quick start
 
 ### Scripts
-The only scripting features you need to know about regard the **ThinkEngineTrigger** and the **Action** scripts. You can read about their usage at the relative sections: **Programming custom triggers** and **Action**.
+The only scripting features you need to know about regard the **ThinkEngineTrigger** and the **Action** scripts. You can read about their usage at the relative sections: **Programming custom triggers** and **Action (for Planner Brain only)**.
 
 ### Available scripts for components
 
