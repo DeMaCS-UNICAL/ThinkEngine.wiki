@@ -80,8 +80,6 @@ A configuration demo for Planner Brains will be added soon.
 _**Note:**_ Prefabs should be placed in some folder located in "Assets/Resources/Prefabs". 
 If you want to check the run-time generated ASP facts files, check the box _Maintain fact file_ in the Brain component and access the "ThinkEngineFacts" in your "Temp" system folder by clicking the button _Open Input Folder_.
 
-For further clarification, you may send an email to thinkengine[at]unical.it
-
 ### Programming custom triggers.
 The ThinkEngine generates a C# script, named "Trigger", in the folder "Assets/Scripts" (you can then move the script wherever you want). You can add to this script as many boolean functions (with no parameters) as you want. When configuring Actuators and Brains you will be provided with a drop-down list in which all those functions are listed: you can choose one of these as "reasoning task trigger" (for triggering brains' reasoning tasks) and "apply actuator trigger" (for triggering the actuators). Note that there is always a default trigger event: "When sensors are ready" for brains and "Always" for actuators.
 
