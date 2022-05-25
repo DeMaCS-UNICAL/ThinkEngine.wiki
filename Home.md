@@ -34,7 +34,7 @@ Past and present student collaborators:
 # Example Games
 
  * Check out our [game showcase](https://github.com/DeMaCS-UNICAL/ThinkEngine-Showcase)
- * Video demo of [Tower Defence](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/main/TowerDefenceBuild.zip).
+ * Video demo of [Tower Defence](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/main/TowerDefenceBuild.zip)
 
 # Usage
 
