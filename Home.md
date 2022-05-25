@@ -31,7 +31,11 @@ Past and present student collaborators:
 * Giuseppe Beltrano (showcase game development)
 * Emmanuel Scarriglia (early version of the testing engine)
 
-# Example Games
+# Contact us
+
+Feel free to reach us at [thinkengine *@* unical.it](thinkengine_PUT_A_REAL_AT_HERE_unical.it)
+
+# Sample Games
 
  * Check out our [game showcase](https://github.com/DeMaCS-UNICAL/ThinkEngine-Showcase)
  * Video demo of [Tower Defence](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/main/TowerDefenceBuild.zip)
