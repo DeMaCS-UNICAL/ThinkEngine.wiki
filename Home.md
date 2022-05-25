@@ -23,7 +23,7 @@ Core:
 
 Past and present student collaborators:
 
-* Fabio Barrese (Code development, porting to macOS)
+* Fabio Barrese (Code development, porting to macOS, showcase games development and upgrade)
 * Antonio Pantaleone Carito (Frogger showcase game)
 * Salvatore Laiso (benchmarking engine)
 * Giuseppe Beltrano (showcase game development)
