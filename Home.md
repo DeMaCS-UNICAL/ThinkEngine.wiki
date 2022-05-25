@@ -3,15 +3,17 @@
 
 # How to cite ThinkEngine
 
-Current ThinkEngine:
+*If you want to mention the latest ThinkEngine*:
 
-Denise Angilica, Giovambattista Ianni, Francesco Pacenza: Declarative AI design in Unity using Answer Set Programming.
-IEEE Conference on Games (CoG). To appear , 2022.
+[<img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Bluesquare.png" alt title="Conference and Workshop Papers" width="12" height="12"/>](https://)
+[<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://) 
+D. Angilica, G. Ianni, F. Pacenza: *Declarative AI design in Unity using Answer Set Programming*.
+IEEE Conference on Games (CoG). To appear, 2022.
 
-Early ThinkEngine (older mapping scheme, no planning, many less features):
+*Early ThinkEngine version* (older mapping scheme, no planning, many less features) were reported in:
 
 [<img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Bluesquare.png" alt title="Conference and Workshop Papers" width="12" height="12"/>](https://dblp.org/rec/conf/aiia/AngilicaIP19.html)
-[<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://doi.org/10.1007/978-3-030-35166-3_1) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://dblp.org/rec/conf/aiia/AngilicaIP19.html?view=bibtex) [Denise Angilica, Giovambattista Ianni, Francesco Pacenza: Tight Integration of Rule-Based Tools in Game Development. AI*IA 2019: 3-17](https://doi.org/10.1007/978-3-030-35166-3_1)
+[<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://doi.org/10.1007/978-3-030-35166-3_1) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://dblp.org/rec/conf/aiia/AngilicaIP19.html?view=bibtex) [D. Angilica, G. Ianni, F. Pacenza: *Tight Integration of Rule-Based Tools in Game Development*. AI*IA 2019: pp. 3-17.](https://doi.org/10.1007/978-3-030-35166-3_1)
 
 # The Team
 
@@ -29,8 +31,10 @@ Past and present student collaborators:
 * Giuseppe Beltrano (showcase game development)
 * Emmanuel Scarriglia (early version of the testing engine)
 
-# Implemented Games
-A first demo of a videogame using ThinkEngine can be found here: [Tower Defence](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/main/TowerDefenceBuild.zip).
+# Example Games
+
+ * Check out our [game showcase](https://github.com/DeMaCS-UNICAL/ThinkEngine-Showcase)
+ * Video demo of [Tower Defence](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/main/TowerDefenceBuild.zip).
 
 # Usage
 
