@@ -18,4 +18,5 @@ Attaching a brain to a game is a three-step process:
 * You wire _actuators_ from the brain to the scene, i.e. you choose which parts of the game scene will be affected by the brain's decisions. A brain can synthetize direct actions or more complex _plans_. 
 * You program your brain using an ASP statement file, usually called ASP _encoding_.
 
-More demos, more detailed documentation, latest development versions and more can be found at our [wiki] (https://github.com/DeMaCS-UNICAL/ThinkEngine/wiki)
+More demos, more detailed documentation, latest development versions and more can be found at our 
+[wiki](https://github.com/DeMaCS-UNICAL/ThinkEngine/wiki)
