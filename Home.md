@@ -49,7 +49,7 @@ Download and extract the file [ThinkEnginePlugin.zip](https://github.com/DeMaCS-
 Make sure that the dlv2 binary in the "Assets/StreamingAssets/ThinkEngine/lib" folder has executability access rights.
 
 ### For the Unity Asset Store users:
-After the import of the ThinkEngine asset from the store, you need to downloand the "dlv-2.1.1" solver that suits you Operative System  (MacOS or Windows) at the following [link](https://dlv.demacs.unical.it/). You need to place the solver in the "Assets/StreamingAssets/ThinkEngine/lib" folder of your Unity project beeing sure that it has executability access rights.
+After the import of the ThinkEngine asset from the store, you need to download the "dlv-2.1.1" solver that suits you Operative System  (MacOS or Windows) at the following [link](https://dlv.demacs.unical.it/). You need to place the solver in the "Assets/StreamingAssets/ThinkEngine/lib" folder of your Unity project beeing sure that it has executability access rights.
 
 > Note that the ThinkEngine.dll in the "Assets/Plugins/" folder will be used by Unity when building the game, while the one in the "Assets/Plugins/ThinkEngineDLL" folder will be used at design-time. The .meta files in the ThinkEngine .zip archive already specify that.
 
