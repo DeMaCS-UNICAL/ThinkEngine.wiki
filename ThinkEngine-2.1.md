@@ -46,12 +46,12 @@ Feel free to reach us at [thinkengine *@* unical.it](thinkengine_PUT_A_REAL_AT_H
 ### For GitHub users:
 
 Download and extract the file [ThinkEnginePlugin.zip](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/7168fd19fe1530a58caa56f56da03ef251e28690/ThinkEnginePlugin.zip) in the root folder of your Unity project (the one containing the Assets, Library, Packages, etc... folders).      
-Make sure that the dlv2 binary in the "Assets/StreamingAssets/ThinkEngine/lib" folder has executability access rights.
+Make sure that the dlv2 binary in the "Assets/StreamingAssets/ThinkEngineer/ThinkEngine/lib" folder has executability access rights.
 
 ### For the Unity Asset Store users:
-After the import of the ThinkEngine asset from the store, you need to download the "dlv-2.1.1" solver that suits you Operative System  (MacOS or Windows) at the following [link](https://dlv.demacs.unical.it/). You need to place the solver in the "Assets/StreamingAssets/ThinkEngine/lib" folder of your Unity project beeing sure that it has executability access rights.
+After the import of the ThinkEngine asset from the store, you need to download the "dlv-2.1.1" solver that suits you Operative System  (MacOS or Windows) at the following [link](https://dlv.demacs.unical.it/). You need to place the solver in the "Assets/StreamingAssets/ThinkEngineer/ThinkEngine/lib" folder of your Unity project beeing sure that it has executability access rights.
 
-> Note that the ThinkEngine.dll in the "Assets/Plugins/" folder will be used by Unity when building the game, while the one in the "Assets/Plugins/ThinkEngineDLL" folder will be used at design-time. The .meta files in the ThinkEngine .zip archive already specify that.
+> Note that the ThinkEngine.dll in the "Assets/ThinkEngineer/ThinkEngine/Plugins/" folder will be used by Unity when building the game, while the one in the "Assets/ThinkEngineer/ThinkEngine/Plugins/ThinkEngineDLL" folder will be used at design-time. The .meta files in the ThinkEngine .zip archive already specify that.
 
 You can then use _ThinkEngine_ for adding AI capabilities to your game objects. Among the available scripts you will now find
 the _SensorConfiguration_ script, the _ActuatorConfiguration_ script, the _Reactive Brain_ script and the _Planner Brain_ script.
@@ -81,7 +81,7 @@ _**Note:**_ Prefabs should be placed in some folder located in "Assets/Resources
 If you want to check the run-time generated ASP facts files, check the box _Maintain fact file_ in the Brain component and access the "ThinkEngineFacts" in your "Temp" system folder by clicking the button _Open Input Folder_.
 
 ### Programming custom triggers.
-The ThinkEngine generates a C# script, named "Trigger", in the folder "Assets/Scripts" (you can then move the script wherever you want). You can add to this script as many boolean functions (with no parameters) as you want. When configuring Actuators and Brains you will be provided with a drop-down list in which all those functions are listed: you can choose one of these as "reasoning task trigger" (for triggering brains' reasoning tasks) and "apply actuator trigger" (for triggering the actuators). Note that there is always a default trigger event: "When sensors are ready" for brains and "Always" for actuators.
+The ThinkEngine generates a C# script, named "Trigger", in the folder "Assets/ThinkEngineer/ThinkEngine/Scripts" (you can then move the script wherever you want). You can add to this script as many boolean functions (with no parameters) as you want. When configuring Actuators and Brains you will be provided with a drop-down list in which all those functions are listed: you can choose one of these as "reasoning task trigger" (for triggering brains' reasoning tasks) and "apply actuator trigger" (for triggering the actuators). Note that there is always a default trigger event: "When sensors are ready" for brains and "Always" for actuators.
 
 # ThinkEngine under the hood, in detail
 
