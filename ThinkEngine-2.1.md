@@ -1,40 +1,6 @@
 # Welcome to the ThinkEngine Wiki!
 **ThinkEngine** is a [Unity](https://unity.com/) asset that allows to integrate automated reasoning modules in a videogame or whatever other kind of software developed in Unity. ThinkEngine has been developed having the integration of declarative [ASP](https://en.wikipedia.org/wiki/Answer_set_programming) modules in mind, but other types of automated reasoning can be wired (e.g., PDDL), with an effort which we are constantly working at making as light as possible. 
 
-# How to cite ThinkEngine
-
-*If you want to mention the latest ThinkEngine*:
-
-[<img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Bluesquare.png" alt title="Conference and Workshop Papers" width="12" height="12"/>](https://)
-[<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://) 
-D. Angilica, G. Ianni, F. Pacenza: *Declarative AI design in Unity using Answer Set Programming*.
-IEEE Conference on Games (CoG). To appear, 2022.
-
-*Earlier ThinkEngine version* (older mapping scheme, no planning, many less features) was reported in:
-
-[<img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Bluesquare.png" alt title="Conference and Workshop Papers" width="12" height="12"/>](https://dblp.org/rec/conf/aiia/AngilicaIP19.html)
-[<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://doi.org/10.1007/978-3-030-35166-3_1) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://dblp.org/rec/conf/aiia/AngilicaIP19.html?view=bibtex) [D. Angilica, G. Ianni, F. Pacenza: *Tight Integration of Rule-Based Tools in Game Development*. AI*IA 2019: pp. 3-17.](https://doi.org/10.1007/978-3-030-35166-3_1)
-
-# The Team
-
-Core:
-
-* Giovambattista Ianni (Project coordinator, tweaking and fiddling)
-* Denise Angilica (Code Maintainer)
-* Francesco Pacenza (Code and game development, ASP integration)
-
-Past and present student collaborators:
-
-* Fabio Barrese (Code development, porting to macOS, showcase games development and upgrade)
-* Antonio Pantaleone Carito (Frogger showcase game)
-* Salvatore Laiso (benchmarking engine)
-* Giuseppe Beltrano (showcase game development)
-* Emmanuel Scarriglia (early version of the testing engine)
-
-# Contact us
-
-Feel free to reach us at [thinkengine *@* unical.it](thinkengine_PUT_A_REAL_AT_HERE_unical.it)
-
 # Sample Games
 
  * Check out our [game showcase](https://github.com/DeMaCS-UNICAL/ThinkEngine-Showcase)
@@ -202,3 +168,37 @@ Other then the functions exposed by the **Action** class, the actual implementat
 
 * the `applyAction(order,actionName)` assertion states in which position, _order_, of a plan sequence the action named _actionName_ must be executed;
 * the `actionArgument(order,parameterName,parameterValue)` assertion states the following: to the property named _parameterName_ of the action in position _order_ of the plan at hand must be assigned the value _parameterValue_.
+
+# How to cite ThinkEngine
+
+*If you want to mention the latest ThinkEngine*:
+
+[<img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Bluesquare.png" alt title="Conference and Workshop Papers" width="12" height="12"/>](https://)
+[<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://) 
+D. Angilica, G. Ianni, F. Pacenza: *Declarative AI design in Unity using Answer Set Programming*.
+IEEE Conference on Games (CoG). To appear, 2022.
+
+*Earlier ThinkEngine version* (older mapping scheme, no planning, many less features) was reported in:
+
+[<img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Bluesquare.png" alt title="Conference and Workshop Papers" width="12" height="12"/>](https://dblp.org/rec/conf/aiia/AngilicaIP19.html)
+[<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://doi.org/10.1007/978-3-030-35166-3_1) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://dblp.org/rec/conf/aiia/AngilicaIP19.html?view=bibtex) [D. Angilica, G. Ianni, F. Pacenza: *Tight Integration of Rule-Based Tools in Game Development*. AI*IA 2019: pp. 3-17.](https://doi.org/10.1007/978-3-030-35166-3_1)
+
+# The Team
+
+Core:
+
+* Giovambattista Ianni (Project coordinator, tweaking and fiddling)
+* Denise Angilica (Code Maintainer)
+* Francesco Pacenza (Code and game development, ASP integration)
+
+Past and present student collaborators:
+
+* Fabio Barrese (Code development, porting to macOS, showcase games development and upgrade)
+* Antonio Pantaleone Carito (Frogger showcase game)
+* Salvatore Laiso (benchmarking engine)
+* Giuseppe Beltrano (showcase game development)
+* Emmanuel Scarriglia (early version of the testing engine)
+
+# Contact us
+
+Feel free to reach us at [thinkengine *@* unical.it](thinkengine_PUT_A_REAL_AT_HERE_unical.it)
