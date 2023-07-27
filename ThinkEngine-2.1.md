@@ -198,6 +198,7 @@ Past and present student collaborators:
 * Salvatore Laiso (benchmarking engine)
 * Giuseppe Beltrano (showcase game development)
 * Emmanuel Scarriglia (early version of the testing engine)
+* Giorgio Michele De Giorgio (moving sensors' reflection at design time - optimization)
 
 # Contact us
 
