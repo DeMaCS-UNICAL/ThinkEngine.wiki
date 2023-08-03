@@ -188,8 +188,12 @@ IEEE Conference on Games (CoG). To appear, 2022.
 Core:
 
 * Giovambattista Ianni (Project coordinator, tweaking and fiddling)
-* Denise Angilica (Code Maintainer)
+* Denise Angilica (Chief Code Maintainer)
 * Francesco Pacenza (Code and game development, ASP integration)
+
+Developers:
+
+*Giorgio Michele De Giorgio (sensors' reflection at design time - optimization)
 
 Past and present student collaborators:
 
@@ -198,7 +202,7 @@ Past and present student collaborators:
 * Salvatore Laiso (benchmarking engine)
 * Giuseppe Beltrano (showcase game development)
 * Emmanuel Scarriglia (early version of the testing engine)
-* Giorgio Michele De Giorgio (moving sensors' reflection at design time - optimization)
+* Alessio Farfaglia (game development, testing and bugfixing)
 
 # Contact us
 
