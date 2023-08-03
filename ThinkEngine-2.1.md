@@ -188,7 +188,7 @@ IEEE Conference on Games (CoG). To appear, 2022.
 Core:
 
 * Giovambattista Ianni (Project coordinator, tweaking and fiddling)
-* Denise Angilica (Chief Code Maintainer)
+* [Denise Angilica](https://github.com/deniseAngilica) (Chief Code Maintainer)
 * Francesco Pacenza (Code and game development, ASP integration)
 
 Developers:
