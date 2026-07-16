@@ -14,6 +14,8 @@
 Download and extract the file [ThinkEnginePlugin.zip](https://github.com/DeMaCS-UNICAL/ThinkEngine/blob/main/ThinkEnginePlugin.zip) in the root folder of your Unity project (the one containing the Assets, Library, Packages, etc... folders).      
 Make sure that the dlv2 binary in the "Assets/StreamingAssets/ThinkEngineer/ThinkEngine/lib" folder has executability access rights.
 
+
+<!---
 ### For the Unity Asset Store users:
 After the import of the ThinkEngine asset from the store, you need to download the "dlv-2.1.1" solver that suits you Operative System  (MacOS or Windows) at the following [link](https://dlv.demacs.unical.it/). You need to place the solver in the "Assets/StreamingAssets/ThinkEngineer/ThinkEngine/lib" folder of your Unity project beeing sure that it has executability access rights.
 
@@ -21,6 +23,7 @@ After the import of the ThinkEngine asset from the store, you need to download t
 
 You can then use _ThinkEngine_ for adding AI capabilities to your game objects. Among the available scripts you will now find
 the _SensorConfiguration_ script, the _ActuatorConfiguration_ script, the _Reactive Brain_ script and the _Planner Brain_ script.
+--->
 
 ## Quick start
 
@@ -49,6 +52,8 @@ If you want to check the run-time generated ASP facts files, check the box _Main
 ### Programming custom triggers.
 The ThinkEngine generates a C# script, named "Trigger", in the folder "Assets/ThinkEngineer/ThinkEngine/Scripts" (you can then move the script wherever you want). You can add to this script as many boolean functions (with no parameters) as you want. When configuring Actuators and Brains you will be provided with a drop-down list in which all those functions are listed: you can choose one of these as "reasoning task trigger" (for triggering brains' reasoning tasks) and "apply actuator trigger" (for triggering the actuators). Note that there is always a default trigger event: "When sensors are ready" for brains and "Always" for actuators.
 
+You can find detailed documentation and a video tutorial [here](https://demacs-unical.github.io/ThinkEngine/).
+<!---
 # ThinkEngine under the hood, in detail
 
 ![ThinkEngine's Architecture](https://raw.githubusercontent.com/DeMaCS-UNICAL/ThinkEngine/main/ThinkEngine_Architecture.JPG)
@@ -63,7 +68,7 @@ The main component of the framework are the **Brain(s)**.
 Reactive Brains and Planner Brains differ in the way they "think". The reasoning activities of Reactive Brains generate **reactive actions** which can have immediate impact on the game scene, while the reasoning activity of the Planner Brains generate **Plans**, which, in the terminology of the ThinkEngine, **are generic sets of actions to be executed in a programmable order**. To better understand thinkEngine let us consider an analogy with the real world. The main character of the following example is Bob.
 <!---
 Information cannot be plural
--->
+
 **Example**:
 Bob is at home and wants to drink a cup of coffee. There is a bottle of water on the table (let's call it water_1) and another one on the chair (let's call it water_2), the coffee machine is on the sink. The purpose of Bob is to make the coffee, walking as little as possibile.
 
@@ -168,7 +173,7 @@ Other then the functions exposed by the **Action** class, the actual implementat
 
 * the `applyAction(order,actionName)` assertion states in which position, _order_, of a plan sequence the action named _actionName_ must be executed;
 * the `actionArgument(order,parameterName,parameterValue)` assertion states the following: to the property named _parameterName_ of the action in position _order_ of the plan at hand must be assigned the value _parameterValue_.
-
+-->
 # How to cite ThinkEngine
 
 *If you want to mention the latest ThinkEngine*:
