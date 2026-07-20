@@ -181,18 +181,18 @@ Other then the functions exposed by the **Action** class, the actual implementat
 
 [<img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Bluesquare.png" alt title="Conference and Workshop Papers" width="12" height="12"/>]()
 [<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://link.springer.com/chapter/10.1007/978-3-031-24841-2_7) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://dblp.org/rec/conf/padl/AngilicaIPZ23.html?view=bibtex) 
-[Denise Angilica, Giovambattista Ianni, Francesco Pacenza, Jessica Zangari:
-Integrating ASP-Based Incremental Reasoning in the Videogame Development Workflow (Application Paper). PADL 2023: pp. 96-106](https://link.springer.com/chapter/10.1007/978-3-031-24841-2_73)
+Denise Angilica, Giovambattista Ianni, Francesco Pacenza, Jessica Zangari:
+[*Integrating ASP-Based Incremental Reasoning in the Videogame Development Workflow (Application Paper).* PADL 2023: pp. 96-106](https://link.springer.com/chapter/10.1007/978-3-031-24841-2_73)
 
 [<img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Bluesquare.png" alt title="Conference and Workshop Papers" width="12" height="12"/>]()
 [<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://ceur-ws.org/Vol-3437/paper11ASPOCP.pdf) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://dblp.org/rec/conf/iclp/AngilicaGI23.html?view=bibtex) 
-[Denise Angilica, Giorgio Michele De Giorgio, Giovambattista Ianni:
-On the impact of sensors update in declarative AI for videogames.  ICLP Workshops 2023](https://ceur-ws.org/Vol-3437/paper11ASPOCP.pdf)
+Denise Angilica, Giorgio Michele De Giorgio, Giovambattista Ianni:
+[*On the impact of sensors update in declarative AI for videogames.*  ICLP Workshops 2023](https://ceur-ws.org/Vol-3437/paper11ASPOCP.pdf)
 
 
 [<img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Bluesquare.png" alt title="Conference and Workshop Papers" width="12" height="12"/>]()
 [<img src="https://dblp.org/img/paper.dark.hollow.16x16.png" alt title="Download Article" />](https://ieeexplore.ieee.org/document/9893603) [<img src="https://dblp.org/img/download.dark.hollow.16x16.png" alt title="Export Citation" />](https://dblp.org/rec/conf/cig/AngilicaIP22.html?view=bibtex) 
-[D. Angilica, G. Ianni, F. Pacenza: *Declarative AI design in Unity using Answer Set Programming*.
+D. Angilica, G. Ianni, F. Pacenza: [*Declarative AI design in Unity using Answer Set Programming*.
 IEEE Conference on Games (CoG) 2022: pp. 417-424.](https://ieeexplore.ieee.org/document/9893603)
 
 *Earlier ThinkEngine version* (older mapping scheme, no planning, many less features) was reported in:
